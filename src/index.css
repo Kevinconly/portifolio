@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Neumorphic Design System — Kevin Sezerano Portfolio
+   Supports complete Dark (default) and Light themes with balanced contrast.
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --bg-base: #1d2026;
+  --bg-elevated: #21252c;
+  --bg-recessed: #191c22;
+
+  --text-primary: #eef1f5;
+  --text-secondary: #a4adbc;
+  --text-muted: #788294;
+
+  --accent: #52b8a8;
+  --accent-hover: #64cab9;
+  --accent-subtle: rgba(82, 184, 168, 0.12);
+  --accent-border: rgba(82, 184, 168, 0.28);
+  --accent-contrast: #0f1c1a;
+
+  --danger: #e27878;
+  --danger-subtle: rgba(226, 120, 120, 0.12);
+  --success: #5bbf92;
+  --success-subtle: rgba(91, 191, 146, 0.12);
+
+  /* Balanced dark/light directional neumorphic shadows */
+  --shadow-dark: #111317;
+  --shadow-light: #2a2f38;
+  --hairline-top: rgba(255, 255, 255, 0.045);
+  --hairline-bottom: rgba(0, 0, 0, 0.28);
+  --surface-border: rgba(255, 255, 255, 0.04);
+
+  --neu-raised: 8px 8px 18px var(--shadow-dark), -6px -6px 14px var(--shadow-light);
+  --neu-raised-sm: 5px 5px 11px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
+  --neu-raised-lg: 12px 12px 26px var(--shadow-dark), -8px -8px 20px var(--shadow-light);
+  --neu-inset: inset 5px 5px 11px var(--shadow-dark), inset -4px -4px 10px var(--shadow-light);
+  --neu-inset-sm: inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);
+
+  --focus-ring: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--accent);
+}
+
+[data-theme="light"] {
+  --bg-base: #e7ebf0;
+  --bg-elevated: #ecf0f4;
+  --bg-recessed: #dfe4ea;
+
+  --text-primary: #17202b;
+  --text-secondary: #4a5565;
+  --text-muted: #697485;
+
+  --accent: #1d756b;
+  --accent-hover: #176058;
+  --accent-subtle: rgba(29, 117, 107, 0.1);
+  --accent-border: rgba(29, 117, 107, 0.26);
+  --accent-contrast: #f4faf9;
+
+  --danger: #b83c3c;
+  --danger-subtle: rgba(184, 60, 60, 0.1);
+  --success: #1f7a53;
+  --success-subtle: rgba(31, 122, 83, 0.1);
+
+  --shadow-dark: #c5ccd6;
+  --shadow-light: #ffffff;
+  --hairline-top: rgba(255, 255, 255, 0.75);
+  --hairline-bottom: rgba(163, 174, 190, 0.35);
+  --surface-border: rgba(255, 255, 255, 0.55);
+
+  --neu-raised: 8px 8px 18px var(--shadow-dark), -7px -7px 16px var(--shadow-light);
+  --neu-raised-sm: 4px 4px 10px var(--shadow-dark), -4px -4px 10px var(--shadow-light);
+  --neu-raised-lg: 12px 12px 26px var(--shadow-dark), -10px -10px 22px var(--shadow-light);
+  --neu-inset: inset 5px 5px 11px var(--shadow-dark), inset -5px -5px 11px var(--shadow-light);
+  --neu-inset-sm: inset 3px 3px 7px var(--shadow-dark), inset -3px -3px 7px var(--shadow-light);
+
+  --focus-ring: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--accent);
+}
+
+@layer base {
+  html {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    transition: background-color 220ms ease, color 220ms ease;
+    line-height: 1.6;
+  }
+
+  code, pre, .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  ::selection {
+    background-color: var(--accent-subtle);
+    color: var(--text-primary);
+  }
+}
+
+/* Neumorphic surface utilities */
+.neu-raised {
+  background-color: var(--bg-base);
+  box-shadow: var(--neu-raised);
+  border: 1px solid var(--surface-border);
+}
+
+.neu-raised-sm {
+  background-color: var(--bg-base);
+  box-shadow: var(--neu-raised-sm);
+  border: 1px solid var(--surface-border);
+}
+
+.neu-raised-lg {
+  background-color: var(--bg-base);
+  box-shadow: var(--neu-raised-lg);
+  border: 1px solid var(--surface-border);
+}
+
+.neu-inset {
+  background-color: var(--bg-recessed);
+  box-shadow: var(--neu-inset);
+  border: 1px solid transparent;
+}
+
+.neu-inset-sm {
+  background-color: var(--bg-recessed);
+  box-shadow: var(--neu-inset-sm);
+  border: 1px solid transparent;
+}
+
+/* Interactive controls */
+.neu-interactive {
+  background-color: var(--bg-base);
+  box-shadow: var(--neu-raised-sm);
+  border: 1px solid var(--surface-border);
+  transition: transform 180ms ease, box-shadow 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.neu-interactive:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--neu-raised);
+}
+
+.neu-interactive:active {
+  transform: translateY(0);
+  box-shadow: var(--neu-inset-sm);
+}
+
+.neu-interactive:focus-visible,
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.neu-btn-accent {
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  box-shadow: var(--neu-raised-sm);
+  border: 1px solid transparent;
+  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.neu-btn-accent:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--neu-raised);
+}
+
+.neu-btn-accent:active {
+  transform: translateY(0);
+}
+
+.neu-input {
+  background-color: var(--bg-recessed);
+  color: var(--text-primary);
+  box-shadow: var(--neu-inset-sm);
+  border: 1px solid transparent;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.neu-input::placeholder {
+  color: var(--text-muted);
+}
+
+.neu-input:focus {
+  outline: none;
+  border-color: var(--accent-border);
+  box-shadow: var(--neu-inset-sm), 0 0 0 2px var(--accent-subtle);
+}
+
+.neu-input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: 0.75rem;
+  background-color: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Clean resume print styling */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  .neu-raised,
+  .neu-raised-sm,
+  .neu-raised-lg,
+  .neu-inset,
+  .neu-inset-sm {
+    box-shadow: none !important;
+    background: #ffffff !important;
+    border: 1px solid #d4d8df !important;
+  }
+}
